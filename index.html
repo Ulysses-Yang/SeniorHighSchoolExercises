@@ -111,7 +111,148 @@ tr:nth-child(even){
 footer{
     text-align:center;
     margin-top:40px;
+    margin-bottom:20px;
+}
+
+.author-trigger{
+    background:none;
+    border:none;
     color:#777;
+    font-size:15px;
+    font-family:inherit;
+    cursor:pointer;
+    padding:6px 12px;
+    border-radius:8px;
+    transition:background 0.2s, color 0.2s;
+}
+
+.author-trigger:hover{
+    background:#e2e8f0;
+    color:#1e3a8a;
+}
+
+/* 底部展開式上傳空間 */
+.upload-panel{
+    display:none;
+    max-width:640px;
+    margin:20px auto 40px auto;
+    background:white;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 4px 16px rgba(0,0,0,.1);
+    border-top:4px solid #2563eb;
+}
+
+.upload-panel.open{
+    display:block;
+}
+
+.upload-panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+    padding-bottom:10px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.upload-panel-header h2{
+    margin:0;
+    font-size:20px;
+    color:#1e3a8a;
+}
+
+.close-panel-btn{
+    background:#f1f5f9;
+    border:none;
+    color:#475569;
+    padding:6px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.close-panel-btn:hover{
+    background:#e2e8f0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-group{
+    margin-bottom:12px;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px;
+    color:#334155;
+    font-size:14px;
+}
+
+.form-group select,
+.form-group input[type="file"],
+.form-group input[type="password"]{
+    width:100%;
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:15px;
+    font-family:inherit;
+    background:white;
+}
+
+.progress-box{
+    display:none;
+    margin-top:10px;
+    background:#f1f5f9;
+    border-radius:8px;
+    overflow:hidden;
+    height:10px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#2563eb;
+    transition:width 0.2s;
+}
+
+.status-text{
+    margin-top:8px;
+    font-size:14px;
+    color:#475569;
+    text-align:center;
+}
+
+.submit-btn{
+    width:100%;
+    margin-top:14px;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1d4ed8;
+}
+
+.submit-btn:disabled{
+    background:#94a3b8;
+    cursor:not-allowed;
 }
 
 @media(max-width:768px){
@@ -137,6 +278,10 @@ footer{
         font-size:13px;
         padding:6px 10px;
     }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
 }
 
 </style>
@@ -146,13 +291,13 @@ footer{
 
 <h1>📚 高中數理學測範圍試題</h1>
 
-<div class="subtitle">
-2026/11/28 更新
+<div class="subtitle" id="lastUpdated">
+
 </div>
 
 <!-- 數學 -->
 
-<details class="section">
+<details class="section" data-subject="math">
 <summary>📘 數學</summary>
 
 <table>
@@ -163,120 +308,556 @@ footer{
 <th>詳解</th>
 </tr>
 
-<tr><td>第一章 數與式</td><td><a class="btn question" href="數學/數學 第一章 數與式.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_01"><td>第一章 數與式</td><td><a class="btn question" href="數學/數學 第一章 數與式.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第二章 多項式函數</td><td><a class="btn question" href="數學/數學 第二章 多項式函數.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_02"><td>第二章 多項式函數</td><td><a class="btn question" href="數學/數學 第二章 多項式函數.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第三章 直線與圓</td><td><a class="btn question" href="數學/數學 第三章 直線與圓.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_03"><td>第三章 直線與圓</td><td><a class="btn question" href="數學/數學 第三章 直線與圓.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第四章 數列級數</td><td><a class="btn question" href="數學/數學 第四章 數列級數.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_04"><td>第四章 數列級數</td><td><a class="btn question" href="數學/數學 第四章 數列級數.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第五章 排列組合與機率</td><td><a class="btn question" href="數學/數學 第五章 排列組合與機率.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_05"><td>第五章 排列組合與機率</td><td><a class="btn question" href="數學/數學 第五章 排列組合與機率.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第六章 數據分析</td><td><a class="btn question" href="數學/數學 第六章 數據分析.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_06"><td>第六章 數據分析</td><td><a class="btn question" href="數學/數學 第六章 數據分析.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第七章 三角比</td><td><a class="btn question" href="數學/數學 第七章 三角比.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_07"><td>第七章 三角比</td><td><a class="btn question" href="數學/數學 第七章 三角比.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第八章 三角函數</td><td><a class="btn question" href="數學/數學 第八章 三角函數.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_08"><td>第八章 三角函數</td><td><a class="btn question" href="數學/數學 第八章 三角函數.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第九章 指數與對數函數</td><td><a class="btn question" href="數學/數學 第九章 指數與對數函數.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_09"><td>第九章 指數與對數函數</td><td><a class="btn question" href="數學/數學 第九章 指數與對數函數.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第十章 平面向量</td><td><a class="btn question" href="數學/數學 第十章 平面向量.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_10"><td>第十章 平面向量</td><td><a class="btn question" href="數學/數學 第十章 平面向量.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第十一章 空間向量</td><td><a class="btn question" href="數學/數學 第十一章 空間向量.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_11"><td>第十一章 空間向量</td><td><a class="btn question" href="數學/數學 第十一章 空間向量.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>第十二章 空間中的平面與直線</td><td><a class="btn question" href="數學/數學 第十二章 空間中的平面與直線.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="數學/數學 第十二章 空間中的平面與直線_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="math_12"><td>第十二章 空間中的平面與直線</td><td><a class="btn question" href="數學/數學 第十二章 空間中的平面與直線.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="數學/數學 第十二章 空間中的平面與直線_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>第十三章 條件機率與貝氏定理</td><td><a class="btn question" href="數學/數學 第十三章 條件機率與貝氏定理.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="數學/數學 第十三章 條件機率與貝氏定理_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="math_13"><td>第十三章 條件機率與貝氏定理</td><td><a class="btn question" href="數學/數學 第十三章 條件機率與貝氏定理.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="數學/數學 第十三章 條件機率與貝氏定理_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>第十四章 矩陣</td><td><a class="btn question" href="數學/數學 第十四章 矩陣.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="數學/數學 第十四章 矩陣_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="math_14"><td>第十四章 矩陣</td><td><a class="btn question" href="數學/數學 第十四章 矩陣.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="數學/數學 第十四章 矩陣_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>全範圍①</td><td><a class="btn question" href="數學/數學 全範圍①.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_15"><td>全範圍①</td><td><a class="btn question" href="數學/數學 全範圍①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>全範圍②</td><td><a class="btn question" href="數學/數學 全範圍②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="math_16"><td>全範圍②</td><td><a class="btn question" href="數學/數學 全範圍②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 </table>
 </details>
 
 <!-- 物理 -->
 
-<details class="section">
+<details class="section" data-subject="physics">
 <summary>⚛️ 物理</summary>
 
 <table>
 
 <tr><th>單元</th><th>題目</th><th>詳解</th></tr>
 
-<tr><td>緒論與克卜勒定律</td><td><a class="btn question" href="物理/物理(全) 緒論與克卜勒定律.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="物理/物理（全）緒論與克普勒定律_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="phy_01"><td>緒論與克卜勒定律</td><td><a class="btn question" href="物理/物理(全) 緒論與克卜勒定律.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="物理/物理（全）緒論與克普勒定律_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>物體的運動</td><td><a class="btn question" href="物理/物理(全) 物體的運動.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="物理/物理（全）物體的運動_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="phy_02"><td>物體的運動</td><td><a class="btn question" href="物理/物理(全) 物體的運動.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="物理/物理（全）物體的運動_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>牛頓運動定律</td><td><a class="btn question" href="物理/物理(全) 牛頓運動定律.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="物理/物理（全） 牛頓運動定律_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="phy_03"><td>牛頓運動定律</td><td><a class="btn question" href="物理/物理(全) 牛頓運動定律.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="物理/物理（全） 牛頓運動定律_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>物質的組成</td><td><a class="btn question" href="物理/物理(全) 物質的組成.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_04"><td>物質的組成</td><td><a class="btn question" href="物理/物理(全) 物質的組成.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>物質間的基本作用</td><td><a class="btn question" href="物理/物理(全) 物質間的基本作用.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_05"><td>物質間的基本作用</td><td><a class="btn question" href="物理/物理(全) 物質間的基本作用.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>電與磁的統一</td><td><a class="btn question" href="物理/物理(全) 電與磁的統一.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_06"><td>電與磁的統一</td><td><a class="btn question" href="物理/物理(全) 電與磁的統一.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>光</td><td><a class="btn question" href="物理/物理(全) 光.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_07"><td>光</td><td><a class="btn question" href="物理/物理(全) 光.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>功與力學能</td><td><a class="btn question" href="物理/物理(全) 功與力學能.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_08"><td>功與力學能</td><td><a class="btn question" href="物理/物理(全) 功與力學能.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>微觀能量與能量守恆</td><td><a class="btn question" href="物理/物理(全) 微觀能量與能量守恆.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_09"><td>微觀能量與能量守恆</td><td><a class="btn question" href="物理/物理(全) 微觀能量與能量守恆.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>核能與能源議題</td><td><a class="btn question" href="物理/物理(全) 核能與能源議題.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_10"><td>核能與能源議題</td><td><a class="btn question" href="物理/物理(全) 核能與能源議題.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>量子現象與光電效應</td><td><a class="btn question" href="物理/物理(全) 量子現象與光電效應.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_11"><td>量子現象與光電效應</td><td><a class="btn question" href="物理/物理(全) 量子現象與光電效應.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>原子模型與物質波</td><td><a class="btn question" href="物理/物理(全) 原子模型與物質波.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_12"><td>原子模型與物質波</td><td><a class="btn question" href="物理/物理(全) 原子模型與物質波.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>全範圍①</td><td><a class="btn question" href="物理/物理(全) 全範圍.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_13"><td>全範圍①</td><td><a class="btn question" href="物理/物理(全) 全範圍.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>全範圍②</td><td><a class="btn question" href="物理/物理(全) 全範圍②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="phy_14"><td>全範圍②</td><td><a class="btn question" href="物理/物理(全) 全範圍②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
 </table>
 </details>
 
 <!-- 化學 -->
 
-<details class="section">
+<details class="section" data-subject="chemistry">
 <summary>🧪 化學</summary>
 
 <table>
 
 <tr><th>單元</th><th>題目</th><th>詳解</th></tr>
 
-<tr><td>物質的組成①</td><td><a class="btn question" href="化學/化學(全) 物質的組成①.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="化學/化學（全）物質的組成1_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="chem_01"><td>物質的組成①</td><td><a class="btn question" href="化學/化學(全) 物質的組成①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="化學/化學（全）物質的組成1_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>物質的組成②</td><td><a class="btn question" href="化學/化學(全) 物質的組成②.pdf" target="_blank">📄 題目</a></td><td><span class="pending"><a class="btn question" href="化學/化學（全）物質的組成2_解答.pdf" target="_blank">解答</a></span></td></tr>
+<tr data-unit="chem_02"><td>物質的組成②</td><td><a class="btn question" href="化學/化學(全) 物質的組成②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><a class="btn answer" href="化學/化學（全）物質的組成2_解答.pdf" target="_blank">解答</a></td></tr>
 
-<tr><td>物質的形成①</td><td><a class="btn question" href="化學/化學(全) 物質的形成①.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_03"><td>物質的形成①</td><td><a class="btn question" href="化學/化學(全) 物質的形成①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>物質的形成②</td><td><a class="btn question" href="化學/化學(全) 物質的形成②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_04"><td>物質的形成②</td><td><a class="btn question" href="化學/化學(全) 物質的形成②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>物質間的反應①</td><td><a class="btn question" href="化學/化學(全) 物質間的反應①.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_05"><td>物質間的反應①</td><td><a class="btn question" href="化學/化學(全) 物質間的反應①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>物質間的反應②</td><td><a class="btn question" href="化學/化學(全) 物質間的反應②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_06"><td>物質間的反應②</td><td><a class="btn question" href="化學/化學(全) 物質間的反應②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>水溶液中的反應①</td><td><a class="btn question" href="化學/化學(全) 水溶液中的反應①.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_07"><td>水溶液中的反應①</td><td><a class="btn question" href="化學/化學(全) 水溶液中的反應①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>水溶液中的反應②</td><td><a class="btn question" href="化學/化學(全) 水溶液中的反應②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_08"><td>水溶液中的反應②</td><td><a class="btn question" href="化學/化學(全) 水溶液中的反應②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>生活與環境化學①</td><td><a class="btn question" href="化學/化學(全) 生活與環境化學①.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_09"><td>生活與環境化學①</td><td><a class="btn question" href="化學/化學(全) 生活與環境化學①.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>生活與環境化學②</td><td><a class="btn question" href="化學/化學(全) 生活與環境化學②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_10"><td>生活與環境化學②</td><td><a class="btn question" href="化學/化學(全) 生活與環境化學②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>全範圍①</td><td><a class="btn question" href="化學/化學 (全) 全範圍.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_11"><td>全範圍①</td><td><a class="btn question" href="化學/化學 (全) 全範圍.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
-<tr><td>全範圍②</td><td><a class="btn question" href="化學/化學 (全) 全範圍②.pdf" target="_blank">📄 題目</a></td><td><span class="pending">⏳ 尚未上傳</span></td></tr>
+<tr data-unit="chem_12"><td>全範圍②</td><td><a class="btn question" href="化學/化學 (全) 全範圍②.pdf" target="_blank">📄 題目</a></td><td class="answer-cell"><span class="pending">⏳ 尚未上傳</span></td></tr>
 
 
 </table>
 </details>
 
 <footer>
-作者 楊承祐
+    <button type="button" class="author-trigger" id="toggleUploadPanel" title="點擊開啟檔案上傳空間">
+        作者 楊承祐
+    </button>
 </footer>
+
+<!-- 下方展開式上傳空間 -->
+<section class="upload-panel" id="uploadPanel" aria-label="檔案上傳空間">
+    <div class="upload-panel-header">
+        <h2>📤 試題 / 詳解上傳空間</h2>
+        <button type="button" class="close-panel-btn" id="closeUploadPanel">收合</button>
+    </div>
+
+    <form id="uploadForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="subjectSelect">科目</label>
+                <select id="subjectSelect" required>
+                    <option value="math">📘 數學</option>
+                    <option value="physics">⚛️ 物理</option>
+                    <option value="chemistry">🧪 化學</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="typeSelect">檔案類型</label>
+                <select id="typeSelect" required>
+                    <option value="question">📄 題目</option>
+                    <option value="answer">✅ 詳解</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label for="unitSelect">單元</label>
+                <select id="unitSelect" required></select>
+            </div>
+
+            <div class="form-group full">
+                <label for="pdfFile">選擇 PDF 檔案</label>
+                <input type="file" id="pdfFile" accept="application/pdf" required>
+            </div>
+
+            <div class="form-group full">
+                <label for="adminCode">管理密碼</label>
+                <input type="password" id="adminCode" placeholder="請輸入管理密碼" required>
+            </div>
+        </div>
+
+        <div class="progress-box" id="progressBox">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="status-text" id="statusText"></div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">上傳並更新對應單元</button>
+    </form>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+    initializeFirestore,
+    collection,
+    doc,
+    setDoc,
+    onSnapshot,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+    getStorage,
+    ref,
+    uploadBytesResumable,
+    getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+// ==========================================
+// 1. 替換成你的 Firebase Console 設定
+// ==========================================
+const firebaseConfig = {
+    apiKey: "AIzaSyDSHMCiuDBkIaUXbBSyY9f2PpuQsf0rjI0",
+    authDomain: "highschoolreviewtest.firebaseapp.com",
+    projectId: "highschoolreviewtest",
+    storageBucket: "highschoolreviewtest.firebasestorage.app",
+    messagingSenderId: "1037324646925",
+    appId: "1:1037324646925:web:cb4c372a1300ad3f573344",
+    measurementId: "G-JTEV7HQEYD"
+  };
+
+const ADMIN_PASSCODE = "755294";
+
+const app = initializeApp(firebaseConfig);
+const db = initializeFirestore(app, {
+    experimentalForceLongPolling: true
+});
+const storage = getStorage(app);
+
+// ==========================================
+// 2. 單元清單（與原本 HTML 列一一對應）
+// ==========================================
+const UNITS_BY_SUBJECT = {
+    math: [
+        { id: "math_01", name: "第一章 數與式" },
+        { id: "math_02", name: "第二章 多項式函數" },
+        { id: "math_03", name: "第三章 直線與圓" },
+        { id: "math_04", name: "第四章 數列級數" },
+        { id: "math_05", name: "第五章 排列組合與機率" },
+        { id: "math_06", name: "第六章 數據分析" },
+        { id: "math_07", name: "第七章 三角比" },
+        { id: "math_08", name: "第八章 三角函數" },
+        { id: "math_09", name: "第九章 指數與對數函數" },
+        { id: "math_10", name: "第十章 平面向量" },
+        { id: "math_11", name: "第十一章 空間向量" },
+        { id: "math_12", name: "第十二章 空間中的平面與直線" },
+        { id: "math_13", name: "第十三章 條件機率與貝氏定理" },
+        { id: "math_14", name: "第十四章 矩陣" },
+        { id: "math_15", name: "全範圍①" },
+        { id: "math_16", name: "全範圍②" }
+    ],
+    physics: [
+        { id: "phy_01", name: "緒論與克卜勒定律" },
+        { id: "phy_02", name: "物體的運動" },
+        { id: "phy_03", name: "牛頓運動定律" },
+        { id: "phy_04", name: "物質的組成" },
+        { id: "phy_05", name: "物質間的基本作用" },
+        { id: "phy_06", name: "電與磁的統一" },
+        { id: "phy_07", name: "光" },
+        { id: "phy_08", name: "功與力學能" },
+        { id: "phy_09", name: "微觀能量與能量守恆" },
+        { id: "phy_10", name: "核能與能源議題" },
+        { id: "phy_11", name: "量子現象與光電效應" },
+        { id: "phy_12", name: "原子模型與物質波" },
+        { id: "phy_13", name: "全範圍①" },
+        { id: "phy_14", name: "全範圍②" }
+    ],
+    chemistry: [
+        { id: "chem_01", name: "物質的組成①" },
+        { id: "chem_02", name: "物質的組成②" },
+        { id: "chem_03", name: "物質的形成①" },
+        { id: "chem_04", name: "物質的形成②" },
+        { id: "chem_05", name: "物質間的反應①" },
+        { id: "chem_06", name: "物質間的反應②" },
+        { id: "chem_07", name: "水溶液中的反應①" },
+        { id: "chem_08", name: "水溶液中的反應②" },
+        { id: "chem_09", name: "生活與環境化學①" },
+        { id: "chem_10", name: "生活與環境化學②" },
+        { id: "chem_11", name: "全範圍①" },
+        { id: "chem_12", name: "全範圍②" }
+    ]
+};
+
+
+
+// ==========================================
+// 3. 點擊「作者 楊承祐」展開／收合下方上傳空間
+// ==========================================
+const toggleUploadPanel = document.getElementById("toggleUploadPanel");
+const closeUploadPanel = document.getElementById("closeUploadPanel");
+const uploadPanel = document.getElementById("uploadPanel");
+
+toggleUploadPanel.addEventListener("click", () => {
+    const isOpen = uploadPanel.classList.toggle("open");
+    if (isOpen) {
+        uploadPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+});
+
+closeUploadPanel.addEventListener("click", () => {
+    uploadPanel.classList.remove("open");
+});
+
+// 連動單元選單
+const subjectSelect = document.getElementById("subjectSelect");
+const unitSelect = document.getElementById("unitSelect");
+
+function populateUnits() {
+    const list = UNITS_BY_SUBJECT[subjectSelect.value] || [];
+    unitSelect.innerHTML = list
+        .map(u => `<option value="${u.id}">${u.name}</option>`)
+        .join("");
+}
+
+subjectSelect.addEventListener("change", populateUnits);
+populateUnits();
+
+// ==========================================
+// 4. 監聽 Firestore，更新單元連結與最新日期
+// ==========================================
+function applyCloudRecords(records) {
+    Object.entries(records).forEach(([unitId, data]) => {
+        const row = document.querySelector(`tr[data-unit="${unitId}"]`);
+        if (!row) return;
+
+        if (data.questionUrl) {
+            const qCell = row.children[1];
+            qCell.innerHTML = `<a class="btn question" href="${data.questionUrl}" target="_blank" rel="noopener">📄 題目</a>`;
+        }
+
+        if (data.answerUrl) {
+            const aCell = row.querySelector(".answer-cell");
+            if (aCell) {
+                aCell.innerHTML = `<a class="btn answer" href="${data.answerUrl}" target="_blank" rel="noopener">✅ 解答</a>`;
+            }
+        }
+    });
+}
+
+onSnapshot(collection(db, "exam_units"), (snapshot) => {
+    const records = {};
+    let latestDate = null;
+
+    snapshot.forEach(docSnap => {
+        const d = docSnap.data();
+        records[docSnap.id] = d;
+
+        // 優先採用伺服器已確認的時間戳；若尚未確認則先用當下時間
+        if (d.updatedAt && typeof d.updatedAt.toDate === "function") {
+            const dt = d.updatedAt.toDate();
+            if (!latestDate || dt > latestDate) latestDate = dt;
+        } else if (docSnap.metadata.hasPendingWrites) {
+            const now = new Date();
+            if (!latestDate || now > latestDate) latestDate = now;
+        }
+    });
+
+    applyCloudRecords(records);
+
+    if (latestDate) {
+        setHeaderDate(latestDate);
+    }
+}, (error) => {
+    console.warn("尚未連線至 Firebase Firestore：", error.message);
+});
+
+// ==========================================
+// 5. 上傳 PDF 至 Storage：100% 即更新表格、日期與表單
+// ==========================================
+const uploadForm = document.getElementById("uploadForm");
+const progressBox = document.getElementById("progressBox");
+const progressBar = document.getElementById("progressBar");
+const statusText = document.getElementById("statusText");
+const submitBtn = document.getElementById("submitBtn");
+const pdfFileInput = document.getElementById("pdfFile");
+
+const LOCAL_LINKS_KEY = "gsat_local_links_v1";
+const LOCAL_DATE_KEY = "gsat_last_updated_date";
+
+let resetTimer = null;
+
+function resetUploadButton(label = "上傳並更新對應單元") {
+    submitBtn.disabled = false;
+    submitBtn.textContent = label;
+}
+
+function formatTaipeiDate(dateObj = new Date()) {
+    const parts = new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(dateObj);
+
+    const year = parts.find(p => p.type === "year")?.value || "";
+    const month = parts.find(p => p.type === "month")?.value || "";
+    const day = parts.find(p => p.type === "day")?.value || "";
+    return `${year}/${month}/${day} 更新`;
+}
+
+function updateHeaderDateNow() {
+    const text = formatTaipeiDate(new Date());
+    const subtitleEl = document.getElementById("lastUpdated");
+    if (subtitleEl) {
+        subtitleEl.textContent = text;
+    }
+    try {
+        localStorage.setItem(LOCAL_DATE_KEY, text);
+    } catch (_) {}
+}
+
+function applyLinkToRow(unitId, fileType, url) {
+    const row = document.querySelector(`tr[data-unit="${unitId}"]`);
+    if (!row || !url) return;
+
+    if (fileType === "question") {
+        row.children[1].innerHTML = `<a class="btn question" href="${url}" target="_blank" rel="noopener">📄 題目</a>`;
+    } else if (fileType === "answer") {
+        const aCell = row.querySelector(".answer-cell");
+        if (aCell) {
+            aCell.innerHTML = `<a class="btn answer" href="${url}" target="_blank" rel="noopener">✅ 解答</a>`;
+        }
+    }
+}
+
+function saveAndApplyLink(unitId, fileType, url) {
+    applyLinkToRow(unitId, fileType, url);
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || "{}");
+        saved[unitId] = saved[unitId] || {};
+        if (fileType === "question") {
+            saved[unitId].questionUrl = url;
+        } else {
+            saved[unitId].answerUrl = url;
+        }
+        localStorage.setItem(LOCAL_LINKS_KEY, JSON.stringify(saved));
+    } catch (err) {
+        console.warn("無法寫入 localStorage：", err);
+    }
+}
+
+// 頁面載入時還原先前存下的連結與日期
+(function restoreLocalState() {
+    try {
+        const savedDate = localStorage.getItem(LOCAL_DATE_KEY);
+        const subtitleEl = document.getElementById("lastUpdated");
+        if (savedDate && subtitleEl) {
+            subtitleEl.textContent = savedDate;
+        }
+
+        const saved = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || "{}");
+        Object.entries(saved).forEach(([unitId, links]) => {
+            if (links.questionUrl) applyLinkToRow(unitId, "question", links.questionUrl);
+            if (links.answerUrl) applyLinkToRow(unitId, "answer", links.answerUrl);
+        });
+    } catch (err) {
+        console.warn("還原本機紀錄失敗：", err);
+    }
+})();
+
+async function markUploadCompleted(uploadTask, unitId, fileType) {
+    progressBar.style.width = "100%";
+    statusText.style.color = "#1e40af";
+    statusText.textContent = "正在套用下載連結...";
+
+    try {
+        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+        saveAndApplyLink(unitId, fileType, downloadURL);
+    } catch (err) {
+        console.warn("取得下載連結失敗（檔案已上傳至 Storage）：", err);
+    }
+
+    updateHeaderDateNow();
+
+    statusText.style.color = "#16a34a";
+    statusText.textContent = "✅ 上傳成功！已更新對應單元與上方日期，可繼續上傳下一份。";
+
+    pdfFileInput.value = "";
+    resetUploadButton();
+
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+        progressBox.style.display = "none";
+        progressBar.style.width = "0%";
+    }, 2500);
+}
+
+pdfFileInput.addEventListener("change", () => {
+    if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+    }
+    if (pdfFileInput.files.length > 0) {
+        progressBox.style.display = "none";
+        progressBar.style.width = "0%";
+        statusText.textContent = "";
+    }
+});
+
+uploadForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+    }
+
+    const passcode = document.getElementById("adminCode").value.trim();
+    if (passcode !== ADMIN_PASSCODE) {
+        statusText.style.color = "#dc2626";
+        statusText.textContent = "❌ 管理密碼錯誤";
+        return;
+    }
+
+    const file = pdfFileInput.files[0];
+    if (!file) {
+        statusText.style.color = "#dc2626";
+        statusText.textContent = "❌ 請先選擇 PDF 檔案";
+        return;
+    }
+
+    const subjectKey = subjectSelect.value;
+    const unitId = unitSelect.value;
+    const fileType = document.getElementById("typeSelect").value;
+
+    const storagePath = `gsat_pdfs/${subjectKey}/${unitId}_${fileType}.pdf`;
+    const fileRef = ref(storage, storagePath);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "上傳中...";
+    progressBox.style.display = "block";
+    progressBar.style.width = "0%";
+    statusText.style.color = "#1e40af";
+    statusText.textContent = "上傳進度：0%";
+
+    let finished = false;
+    const uploadTask = uploadBytesResumable(fileRef, file, {
+        contentType: "application/pdf"
+    });
+
+    uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+            if (finished) return;
+            const pct = snapshot.totalBytes > 0
+                ? Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)
+                : 0;
+
+            progressBar.style.width = `${pct}%`;
+            statusText.style.color = "#1e40af";
+            statusText.textContent = `上傳進度：${pct}%`;
+
+            if (pct >= 100) {
+                finished = true;
+                markUploadCompleted(uploadTask, unitId, fileType);
+            }
+        },
+        (error) => {
+            if (finished) return;
+            finished = true;
+            console.error("Storage 上傳錯誤：", error);
+            statusText.style.color = "#dc2626";
+            statusText.textContent = `❌ 上傳失敗：${error.message}`;
+            resetUploadButton();
+        },
+        () => {
+            if (finished) return;
+            finished = true;
+            markUploadCompleted(uploadTask, unitId, fileType);
+        }
+    );
+});
+</script>
 
 </body>
 </html>
