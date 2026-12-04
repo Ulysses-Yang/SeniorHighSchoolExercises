@@ -292,7 +292,7 @@ footer{
 <h1>📚 高中數理學測範圍試題</h1>
 
 <div class="subtitle" id="lastUpdated">
-
+2026/11/28 更新
 </div>
 
 <!-- 數學 -->
@@ -491,9 +491,7 @@ import {
     uploadBytesResumable,
     getDownloadURL
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-// ==========================================
-// 1. 替換成你的 Firebase Console 設定
-// ==========================================
+
 const firebaseConfig = {
     apiKey: "AIzaSyDSHMCiuDBkIaUXbBSyY9f2PpuQsf0rjI0",
     authDomain: "highschoolreviewtest.firebaseapp.com",
@@ -503,7 +501,7 @@ const firebaseConfig = {
     messagingSenderId: "1037324646925",
     appId: "1:1037324646925:web:cb4c372a1300ad3f573344",
     measurementId: "G-JTEV7HQEYD"
-  };
+};
 
 const ADMIN_PASSCODE = "755294";
 
@@ -511,9 +509,6 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const storage = getStorage(app);
 
-// ==========================================
-// 2. 單元清單（與原本 HTML 列一一對應）
-// ==========================================
 const UNITS_BY_SUBJECT = {
     math: [
         { id: "math_01", name: "第一章 數與式" },
@@ -565,11 +560,6 @@ const UNITS_BY_SUBJECT = {
     ]
 };
 
-
-
-// ==========================================
-// 3. 點擊「作者 楊承祐」展開／收合下方上傳空間
-// ==========================================
 const toggleUploadPanel = document.getElementById("toggleUploadPanel");
 const closeUploadPanel = document.getElementById("closeUploadPanel");
 const uploadPanel = document.getElementById("uploadPanel");
@@ -585,7 +575,6 @@ closeUploadPanel.addEventListener("click", () => {
     uploadPanel.classList.remove("open");
 });
 
-// 連動單元選單
 const subjectSelect = document.getElementById("subjectSelect");
 const unitSelect = document.getElementById("unitSelect");
 
@@ -598,75 +587,6 @@ function populateUnits() {
 
 subjectSelect.addEventListener("change", populateUnits);
 populateUnits();
-
-// ==========================================
-// 4. 監聽 Firestore，更新單元連結與最新日期
-// ==========================================
-function applyCloudRecords(records) {
-    Object.entries(records).forEach(([unitId, data]) => {
-        const row = document.querySelector(`tr[data-unit="${unitId}"]`);
-        if (!row) return;
-
-        if (data.questionUrl) {
-            const qCell = row.children[1];
-            qCell.innerHTML = `<a class="btn question" href="${data.questionUrl}" target="_blank" rel="noopener">📄 題目</a>`;
-        }
-
-        if (data.answerUrl) {
-            const aCell = row.querySelector(".answer-cell");
-            if (aCell) {
-                aCell.innerHTML = `<a class="btn answer" href="${data.answerUrl}" target="_blank" rel="noopener">✅ 解答</a>`;
-            }
-        }
-    });
-}
-
-onSnapshot(collection(db, "exam_units"), (snapshot) => {
-    const records = {};
-    let latestDate = null;
-
-    snapshot.forEach(docSnap => {
-        const d = docSnap.data();
-        records[docSnap.id] = d;
-
-        // 優先採用伺服器已確認的時間戳；若尚未確認則先用當下時間
-        if (d.updatedAt && typeof d.updatedAt.toDate === "function") {
-            const dt = d.updatedAt.toDate();
-            if (!latestDate || dt > latestDate) latestDate = dt;
-        } else if (docSnap.metadata.hasPendingWrites) {
-            const now = new Date();
-            if (!latestDate || now > latestDate) latestDate = now;
-        }
-    });
-
-    applyCloudRecords(records);
-
-    if (latestDate) {
-        setHeaderDate(latestDate);
-    }
-}, (error) => {
-    console.warn("尚未連線至 Firebase Firestore：", error.message);
-});
-
-// ==========================================
-// 5. 上傳 PDF 至 Storage：100% 即更新表格、日期與表單
-// ==========================================
-const uploadForm = document.getElementById("uploadForm");
-const progressBox = document.getElementById("progressBox");
-const progressBar = document.getElementById("progressBar");
-const statusText = document.getElementById("statusText");
-const submitBtn = document.getElementById("submitBtn");
-const pdfFileInput = document.getElementById("pdfFile");
-
-const LOCAL_LINKS_KEY = "gsat_local_links_v1";
-const LOCAL_DATE_KEY = "gsat_last_updated_date";
-
-let resetTimer = null;
-
-function resetUploadButton(label = "上傳並更新對應單元") {
-    submitBtn.disabled = false;
-    submitBtn.textContent = label;
-}
 
 function formatTaipeiDate(dateObj = new Date()) {
     const parts = new Intl.DateTimeFormat("zh-TW", {
@@ -702,7 +622,8 @@ function applyLinkToRow(unitId, fileType, url) {
         }
     }
 }
-// 頁面載入與雲端有新資料時，自動同步所有造訪者看到的連結與日期
+
+// 監聽 Realtime Database，讓所有造訪者同步看到更新的題目／解答與最新日期
 onValue(dbRef(db, "exam_units"), (snapshot) => {
     const records = snapshot.val() || {};
     let latestMs = 0;
@@ -719,67 +640,50 @@ onValue(dbRef(db, "exam_units"), (snapshot) => {
     if (latestMs > 0) {
         setHeaderDate(new Date(latestMs));
     }
+}, (error) => {
+    console.warn("Realtime Database 讀取失敗：", error.message);
 });
 
-// 上傳完成後寫入 Realtime Database，讓其他人重新整理或開啟網頁就能看到
-async function syncCloudRecord(unitId, fileType, downloadURL) {
-    const fieldName = fileType === "question" ? "questionUrl" : "answerUrl";
-    await update(dbRef(db, `exam_units/${unitId}`), {
-        [fieldName]: downloadURL,
-        updatedAt: serverTimestamp()
-    });
-    setHeaderDate(new Date());
+const uploadForm = document.getElementById("uploadForm");
+const progressBox = document.getElementById("progressBox");
+const progressBar = document.getElementById("progressBar");
+const statusText = document.getElementById("statusText");
+const submitBtn = document.getElementById("submitBtn");
+const pdfFileInput = document.getElementById("pdfFile");
+
+let resetTimer = null;
+
+function resetUploadButton(label = "上傳並更新對應單元") {
+    submitBtn.disabled = false;
+    submitBtn.textContent = label;
 }
-
-function saveAndApplyLink(unitId, fileType, url) {
-    applyLinkToRow(unitId, fileType, url);
-
-    try {
-        const saved = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || "{}");
-        saved[unitId] = saved[unitId] || {};
-        if (fileType === "question") {
-            saved[unitId].questionUrl = url;
-        } else {
-            saved[unitId].answerUrl = url;
-        }
-        localStorage.setItem(LOCAL_LINKS_KEY, JSON.stringify(saved));
-    } catch (err) {
-        console.warn("無法寫入 localStorage：", err);
-    }
-}
-
-// 頁面載入時還原先前存下的連結與日期
-(function restoreLocalState() {
-    try {
-        const savedDate = localStorage.getItem(LOCAL_DATE_KEY);
-        const subtitleEl = document.getElementById("lastUpdated");
-        if (savedDate && subtitleEl) {
-            subtitleEl.textContent = savedDate;
-        }
-
-        const saved = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || "{}");
-        Object.entries(saved).forEach(([unitId, links]) => {
-            if (links.questionUrl) applyLinkToRow(unitId, "question", links.questionUrl);
-            if (links.answerUrl) applyLinkToRow(unitId, "answer", links.answerUrl);
-        });
-    } catch (err) {
-        console.warn("還原本機紀錄失敗：", err);
-    }
-})();
 
 async function markUploadCompleted(uploadTask, unitId, fileType) {
     progressBar.style.width = "100%";
     statusText.style.color = "#1e40af";
-    statusText.textContent = "正在套用下載連結...";
+    statusText.textContent = "正在更新雲端連結與日期...";
 
+    let downloadURL = "";
     try {
-        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-        saveAndApplyLink(unitId, fileType, downloadURL);
+        downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+        applyLinkToRow(unitId, fileType, downloadURL);
     } catch (err) {
-        console.warn("取得下載連結失敗（檔案已上傳至 Storage）：", err);
+        console.warn("取得 Storage 下載連結失敗：", err);
     }
 
-    await syncCloudRecord(unitId, fileType, downloadURL);
+    if (downloadURL) {
+        try {
+            const fieldName = fileType === "question" ? "questionUrl" : "answerUrl";
+            await update(dbRef(db, `exam_units/${unitId}`), {
+                [fieldName]: downloadURL,
+                updatedAt: serverTimestamp()
+            });
+        } catch (err) {
+            console.warn("寫入 Realtime Database 失敗（檔案仍在 Storage）：", err);
+        }
+    }
+
+    setHeaderDate(new Date());
 
     statusText.style.color = "#16a34a";
     statusText.textContent = "✅ 上傳成功！已更新對應單元與上方日期，可繼續上傳下一份。";
@@ -808,6 +712,7 @@ pdfFileInput.addEventListener("change", () => {
 
 uploadForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    uploadPanel.classList.add("open");
 
     if (resetTimer) {
         clearTimeout(resetTimer);
@@ -833,7 +738,7 @@ uploadForm.addEventListener("submit", (e) => {
     const fileType = document.getElementById("typeSelect").value;
 
     const storagePath = `gsat_pdfs/${subjectKey}/${unitId}_${fileType}.pdf`;
-    const fileRef = ref(storage, storagePath);
+    const fileRef = storageRefFn(storage, storagePath);
 
     submitBtn.disabled = true;
     submitBtn.textContent = "上傳中...";
