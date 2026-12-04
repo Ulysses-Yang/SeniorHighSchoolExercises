@@ -479,16 +479,15 @@ footer{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-    initializeFirestore,
-    collection,
-    doc,
-    setDoc,
-    onSnapshot,
+    getDatabase,
+    ref as dbRef,
+    update,
+    onValue,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import {
     getStorage,
-    ref,
+    ref as storageRefFn,
     uploadBytesResumable,
     getDownloadURL
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
@@ -498,6 +497,7 @@ import {
 const firebaseConfig = {
     apiKey: "AIzaSyDSHMCiuDBkIaUXbBSyY9f2PpuQsf0rjI0",
     authDomain: "highschoolreviewtest.firebaseapp.com",
+    databaseURL: "https://highschoolreviewtest-default-rtdb.firebaseio.com/",
     projectId: "highschoolreviewtest",
     storageBucket: "highschoolreviewtest.firebasestorage.app",
     messagingSenderId: "1037324646925",
@@ -508,9 +508,7 @@ const firebaseConfig = {
 const ADMIN_PASSCODE = "755294";
 
 const app = initializeApp(firebaseConfig);
-const db = initializeFirestore(app, {
-    experimentalForceLongPolling: true
-});
+const db = getDatabase(app);
 const storage = getStorage(app);
 
 // ==========================================
@@ -684,15 +682,11 @@ function formatTaipeiDate(dateObj = new Date()) {
     return `${year}/${month}/${day} 更新`;
 }
 
-function updateHeaderDateNow() {
-    const text = formatTaipeiDate(new Date());
+function setHeaderDate(dateObj = new Date()) {
     const subtitleEl = document.getElementById("lastUpdated");
     if (subtitleEl) {
-        subtitleEl.textContent = text;
+        subtitleEl.textContent = formatTaipeiDate(dateObj);
     }
-    try {
-        localStorage.setItem(LOCAL_DATE_KEY, text);
-    } catch (_) {}
 }
 
 function applyLinkToRow(unitId, fileType, url) {
@@ -707,6 +701,34 @@ function applyLinkToRow(unitId, fileType, url) {
             aCell.innerHTML = `<a class="btn answer" href="${url}" target="_blank" rel="noopener">✅ 解答</a>`;
         }
     }
+}
+// 頁面載入與雲端有新資料時，自動同步所有造訪者看到的連結與日期
+onValue(dbRef(db, "exam_units"), (snapshot) => {
+    const records = snapshot.val() || {};
+    let latestMs = 0;
+
+    Object.entries(records).forEach(([unitId, data]) => {
+        if (!data || typeof data !== "object") return;
+        if (data.questionUrl) applyLinkToRow(unitId, "question", data.questionUrl);
+        if (data.answerUrl) applyLinkToRow(unitId, "answer", data.answerUrl);
+        if (typeof data.updatedAt === "number" && data.updatedAt > latestMs) {
+            latestMs = data.updatedAt;
+        }
+    });
+
+    if (latestMs > 0) {
+        setHeaderDate(new Date(latestMs));
+    }
+});
+
+// 上傳完成後寫入 Realtime Database，讓其他人重新整理或開啟網頁就能看到
+async function syncCloudRecord(unitId, fileType, downloadURL) {
+    const fieldName = fileType === "question" ? "questionUrl" : "answerUrl";
+    await update(dbRef(db, `exam_units/${unitId}`), {
+        [fieldName]: downloadURL,
+        updatedAt: serverTimestamp()
+    });
+    setHeaderDate(new Date());
 }
 
 function saveAndApplyLink(unitId, fileType, url) {
@@ -757,7 +779,7 @@ async function markUploadCompleted(uploadTask, unitId, fileType) {
         console.warn("取得下載連結失敗（檔案已上傳至 Storage）：", err);
     }
 
-    updateHeaderDateNow();
+    await syncCloudRecord(unitId, fileType, downloadURL);
 
     statusText.style.color = "#16a34a";
     statusText.textContent = "✅ 上傳成功！已更新對應單元與上方日期，可繼續上傳下一份。";
