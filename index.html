@@ -763,11 +763,6 @@ uploadForm.addEventListener("submit", (e) => {
             progressBar.style.width = `${pct}%`;
             statusText.style.color = "#1e40af";
             statusText.textContent = `上傳進度：${pct}%`;
-
-            if (pct >= 100) {
-                finished = true;
-                markUploadCompleted(uploadTask, unitId, fileType);
-            }
         },
         (error) => {
             if (finished) return;
